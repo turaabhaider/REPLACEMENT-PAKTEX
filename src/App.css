@@ -368,3 +368,35 @@ body {
   justify-content: center;
   background-attachment: fixed; /* This keeps the background stable */
 }
+/* 1. Import the 3 Fonts from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Source+Sans+3:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ==========================================================================
+   GLOBAL TYPOGRAPHY UPDATES
+   ========================================================================== */
+
+/* 2. Normal Paragraphs & Base Text -> Source Sans 3 */
+body, p, li, a {
+    font-family: 'Source Sans 3', sans-serif !important;
+}
+
+/* 3. All Main Headings -> Playfair Display */
+h1, h2, h3, h4, h5, h6, 
+.about-main-heading, 
+.services-main-title {
+    font-family: 'Playfair Display', serif !important;
+}
+
+/* 4. "Some Things" (Accents, Sub-headings, Labels, Numbers) -> Montserrat */
+/* I've specifically targeted your PTX side-labels, sub-titles, and numbers */
+.side-label-vertical, 
+.services-side-label, 
+.about-sub-heading, 
+.services-sub-title, 
+.fabric-label, 
+.feature-number,
+.image-overlay-text,
+.service-title,
+button {
+    font-family: 'Montserrat', sans-serif !important;
+}
