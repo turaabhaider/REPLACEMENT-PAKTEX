@@ -1,0 +1,142 @@
+/* Services.css - Premium Editorial Layout */
+
+.services-section {
+    display: flex;
+    background-color: #ffffff;
+    /* Reduced top padding to move text up */
+    padding: 80px 5% 120px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.services-side-label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 13px;
+    font-weight: 900; /* Extra Bold visibility */
+    letter-spacing: 0.5em;
+    color: #1a1a1a; /* Darker charcoal for visibility */
+    padding: 0 30px;
+    border-right: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.services-container {
+    flex: 1;
+    padding-left: 60px;
+}
+
+.services-header {
+    text-align: left; /* Left aligned to match image_9a2c97.jpg */
+    margin-bottom: 60px;
+}
+
+.services-main-title {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+}
+
+.services-sub-title {
+    font-size: 1rem;
+    color: #1a1a1a;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* Grid setup for 4 columns on PC */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.service-card {
+    background-color: transparent; /* Removed grey box styling */
+    padding: 0;
+    border: none;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 4 Boxes Under the Title */
+.service-image-box {
+    width: 100%;
+    height: 240px; /* Fixed height for symmetry */
+    background-color: #f5f5f7; /* Placeholder while images load */
+    margin-bottom: 20px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.service-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.service-card:hover img {
+    transform: scale(1.05); /* Subtle zoom effect */
+}
+
+.service-title {
+    font-size: 1.1rem;
+    font-weight: 900; /* Bolded for better viewing */
+    color: #1a1a1a;
+    margin-bottom: 12px;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.service-description {
+    font-size: 0.9rem;
+    color: #424245;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   MOBILE & TABLET OPTIMIZATION
+   ========================================================================== */
+
+/* Tablets */
+@media (max-width: 1100px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Phones */
+@media (max-width: 768px) {
+    .services-section {
+        display: block; 
+        padding: 60px 20px; 
+    }
+
+    .services-side-label {
+        display: none !important; /* Hidden on tiny mobile screens per prompt */
+    }
+
+    .services-container {
+        padding-left: 0;
+    }
+
+    .services-main-title {
+        font-size: 2.2rem;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr; /* Vertical stacking on phone */
+        gap: 45px;
+    }
+
+    .service-image-box {
+        height: 280px; /* Taller on mobile for better visibility */
+    }
+}

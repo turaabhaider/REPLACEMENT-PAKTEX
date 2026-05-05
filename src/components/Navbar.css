@@ -1,0 +1,98 @@
+/* --- Navbar Base Styles --- */
+.navbar-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  z-index: 2000; /* Ensures it stays above all content */
+  background-color: transparent; /* Default transparent */
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+
+/* --- Scrolled State (Grey) --- */
+.navbar-container.scrolled {
+  background-color: #1d1d1f; /* Premium dark grey */
+  height: 70px; /* Slightly shrink for a sleek effect */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-logo {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 2px;
+}
+
+.navbar-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.navbar-links li {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.navbar-links li:hover {
+  color: #a6968e; /* Accent color */
+}
+
+/* Ensure the rest of the site doesn't jump under the fixed navbar */
+body {
+  padding-top: 0; 
+}
+@media (max-width: 768px) {
+  /* The main container for the navbar on phone */
+  .navbar-container {
+    background: transparent !important; /* Start transparent like the screen shot */
+    padding: 20px 5% !important;
+    height: 80px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    transition: background-color 0.3s ease !important;
+  }
+
+  /* When you scroll down, it can turn to that grey/charcoal color you wanted */
+  .navbar-container.scrolled {
+    background-color: rgba(30, 30, 30, 0.9) !important; /* Subtle dark grey on scroll */
+    backdrop-filter: blur(10px);
+  }
+
+  /* Styling the Logo (PTX) to match the taupe/white color */
+  .navbar-logo {
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    color: #a6968e !important; /* The specific taupe color from your brand */
+    letter-spacing: 2px !important;
+    text-decoration: none !important;
+  }
+
+  /* The Hamburger Menu Button */
+  .mobile-menu-btn {
+    display: block !important;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+
+  /* The three lines of the hamburger icon */
+  .hamburger-line {
+    width: 25px;
+    height: 2px;
+    background-color: #a6968e !important; /* Matching the logo color */
+    margin: 5px 0;
+    display: block;
+  }
+}

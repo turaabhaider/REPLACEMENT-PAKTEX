@@ -1,0 +1,524 @@
+/* --- Global Variables for a Premium Feel --- */
+:root {
+  --bg-white: #ffffff;
+  --bg-light-gray: #f5f5f7;
+  --text-dark: #1d1d1f;
+  --text-gray: #86868b;
+  --accent-taupe: #a6968e;
+  --transition-smooth: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* --- Navbar Styles --- */
+.navbar-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  z-index: 2000; 
+  background-color: transparent; 
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+
+.navbar-container.scrolled {
+  background-color: var(--text-dark); 
+  height: 70px; 
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-logo {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--bg-white);
+  letter-spacing: 2px;
+}
+
+.navbar-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-links li {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--bg-white);
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.navbar-links li:hover {
+  color: var(--accent-taupe); 
+}
+
+/* --- Container & Layout (Ethics & Fabrics) --- */
+.ethics-wrapper, 
+.fabrics-wrapper {
+  display: flex;
+  padding: 120px 0;
+  background-color: var(--bg-white);
+  position: relative;
+  border-bottom: 1px solid #f2f2f2;
+}
+
+.side-label-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 5px;
+  color: #bbb;
+  padding: 0 40px;
+  text-align: center;
+  border-right: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ethics-content, 
+.fabrics-content {
+  flex: 1;
+  padding: 0 8%;
+}
+
+.section-title-main {
+  font-size: 3.5rem;
+  font-weight: 900;
+  margin-bottom: 30px;
+  color: var(--text-dark);
+  letter-spacing: -2px;
+}
+
+/* --- Ethics Specifics --- */
+.ethics-text-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 100px;
+  margin-bottom: 100px;
+}
+
+.ethics-description {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: #424245;
+  margin-bottom: 45px;
+}
+
+.sustainability-box h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+  color: var(--text-dark);
+}
+
+.cert-header {
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  color: var(--text-gray);
+  margin-bottom: 35px;
+  text-transform: uppercase;
+}
+
+.cert-item-premium {
+  display: flex;
+  gap: 25px;
+  padding: 30px;
+  background: var(--bg-light-gray);
+  margin-bottom: 20px;
+  border-radius: 12px;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+}
+
+.cert-item-premium:hover {
+  background: var(--text-dark);
+  color: var(--bg-white);
+  transform: translateX(15px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.cert-id {
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--accent-taupe);
+}
+
+/* --- Cinematic Quote Banner --- */
+/* --- Cinematic Quote Banner (Updated with Green Fabric Image) --- */
+.quote-banner-premium {
+  width: 100%;
+  height: 450px; 
+  /* The new fabric image you provided */
+  background-image: url('https://images.unsplash.com/photo-1534639077088-d702bcf685e7?q=80&w=765&auto=format&fit=crop') !important;
+  
+  /* Forces the image to fit the box perfectly without stretching */
+  background-size: cover !important; 
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column; 
+  align-items: center;    
+  justify-content: center; 
+  padding: 60px;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+  margin-top: 50px;
+}
+
+/* Dark tint overlay remains to ensure the white text is readable against the fabric */
+.quote-banner-premium::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4) !important; 
+  z-index: 1;
+}
+
+.premium-quote {
+  font-size: 2.2rem;
+  font-weight: 800; /* Keeps your bold styling */
+  color: #ffffff !important;
+  text-align: center;
+  max-width: 850px;
+  line-height: 1.4;
+  margin: 0;
+  z-index: 2; /* Keeps text above the image/tint */
+}
+
+.premium-quote cite {
+  display: block;
+  margin-top: 35px;
+  font-size: 1.1rem;
+  font-weight: 400;
+  font-style: italic;
+  color: #e0e0e0 !important;
+  text-align: center;
+}
+
+/* --- Fabric Grid (3x2 Layout) --- */
+.fabrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); 
+  grid-template-rows: repeat(2, 350px);  
+  gap: 20px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.fabric-card-premium {
+  position: relative;
+  background-color: var(--bg-light-gray);
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.fabric-card-premium:hover {
+  transform: scale(0.98);
+}
+
+/* Removes the dark box/overlay */
+.fabric-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent !important; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Keeps it transparent even on hover */
+.fabric-card-premium:hover .fabric-overlay {
+  background: transparent !important;
+}
+
+/* Simple, clean text floating directly on the image */
+.fabric-label {
+  color: #ffffff !important;
+  font-size: 1.5rem !important;
+  font-weight: 900 !important;
+  letter-spacing: 4px !important;
+  text-transform: uppercase !important;
+  
+  /* Guarantees no box or background behind the text */
+  background: transparent !important; 
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  
+  /* Strong shadow ensures the white text is readable against light fabric images */
+  text-shadow: 0px 4px 20px rgba(0, 0, 0, 0.9), 0px 1px 4px rgba(0, 0, 0, 0.6) !important; 
+}
+
+/* Background image handling (Uncomment when files are in the folder) */
+/* .knit { background: url('./image_a64957.jpg') center/cover; } */
+/* .woven { background: url('./woven.jpg') center/cover; } */
+/* .outerwear { background: url('./outerwear.jpg') center/cover; } */
+/* .activewear { background: url('./activewear.jpg') center/cover; } */
+/* .denim { background: url('./denim.jpg') center/cover; } */
+/* .accessories { background: url('./accessories.jpg') center/cover; } */
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1100px) {
+  .fabrics-grid {
+    grid-template-columns: repeat(2, 1fr); 
+    grid-template-rows: repeat(3, 300px);
+  }
+}
+
+@media (max-width: 768px) {
+  .ethics-text-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+  
+  .section-title-main { font-size: 2.5rem; }
+
+  .fabrics-grid {
+    grid-template-columns: 1fr; 
+    grid-template-rows: repeat(6, 250px);
+  }
+
+  .premium-quote { font-size: 1.5rem; }
+}
+@keyframes slideInFromLeft {
+  0% {
+    /* Start off-screen to the left */
+    transform: rotate(180deg) translateX(100px); 
+    opacity: 0;
+  }
+  100% {
+    /* Land in original position */
+    transform: rotate(180deg) translateX(0);
+    opacity: 1;
+  }
+}
+
+.side-label-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-weight: 900; /* This adds the bold, heavy look to the labels */
+  
+  /* Your existing styles */
+  animation: slideInFromLeft 1s ease-out forwards;
+  will-change: transform, opacity;
+}
+/* Responsive Fabric Grid */
+.fabrics-grid {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  padding: 0 5%; /* Gives breathing room on the sides */
+  grid-template-columns: repeat(3, 1fr); /* Default: 3 columns */
+}
+
+/* Tablet View (up to 992px) */
+@media (max-width: 992px) {
+  .fabrics-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns for tablets */
+  }
+}
+
+/* Mobile View (up to 600px) */
+@media (max-width: 600px) {
+  .fabrics-grid {
+    grid-template-columns: 1fr; /* 1 column for phones */
+    grid-template-rows: auto; /* Height adjusts to content */
+  }
+  
+  .side-label-vertical {
+    display: none; /* Vertical labels usually look better hidden on tiny mobile screens */
+  }
+}
+/* --- Desktop stays the same --- */
+.mobile-menu-btn {
+  display: none;
+}
+/* ==========================================================================
+   FABRIC SECTION - MOBILE OPTIMIZATION (PHONE ONLY)
+   ========================================================================== */
+/* --- DESKTOP RESET (Keeps PC looking like your screenshot) --- */
+/* ==========================================================================
+   DESKTOP PRESERVATION (PC ONLY)
+   Ensures white background and original layout remains untouched.
+   ========================================================================== */
+@media (min-width: 769px) {
+  .fabrics-wrapper {
+    background-color: #ffffff !important; /* Forces white as seen in image_188029.png */
+    display: flex !important;
+    flex-direction: row !important;
+  }
+
+  .fabric-box {
+    background-color: #f5f5f7; /* Original light grey for boxes on PC */
+  }
+
+  .side-label-vertical {
+    display: none; /* Vertical labels remain hidden on mobile as per your code */
+    font-weight: 900; /* Added bold property here as requested */
+  }
+}
+
+/* ==========================================================================
+   MOBILE OPTIMIZATION (PHONE ONLY)
+   Fixes visibility for .fabric-card-premium and forces vertical stacking.
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Prevent the wrapper from collapsing */
+  .fabrics-wrapper {
+    display: block !important;
+    height: auto !important;
+    padding: 60px 20px !important;
+    background-color: #ffffff !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .side-label-vertical {
+    display: none !important; /* Hide side label on mobile */
+  }
+
+  .fabrics-content {
+    padding: 0 !important;
+    width: 100% !important;
+    display: block !important;
+  }
+
+  /* Force the grid container to stack children vertically */
+  .fabrics-grid {
+    display: flex !important;
+    flex-direction: column !important; 
+    gap: 20px !important;
+    width: 100% !important;
+  }
+
+  /* TARGETING THE CORRECT JSX CLASS: .fabric-card-premium */
+  .fabric-card-premium {
+    display: flex !important;
+    width: 100% !important;
+    height: 250px !important; /* Forces the box to have height on phone */
+    background-color: #eeeeee !important; /* Light grey placeholder */
+    justify-content: center !important;
+    align-items: center !important;
+    border-radius: 4px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+  }
+
+  /* Ensure the text label inside is visible */
+  .fabric-label {
+    color: #1a1a1a !important; 
+    font-size: 1.2rem !important;
+    text-transform: uppercase !important;
+    display: block !important;
+    visibility: visible !important;
+  }
+  
+  .fabric-overlay {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+@media (max-width: 768px) {
+  /* 1. Navbar Container - Scroll State Fix */
+  .navbar-container {
+    background: transparent !important; /* Initially transparent over hero */
+    transition: background-color 0.3s ease, height 0.3s ease !important;
+  }
+
+  /* Force the background to grey when scrolling, matching image_188029.png */
+  .navbar-container.scrolled {
+    background-color: #1d1d1f !important; /* Premium dark grey */
+    height: 70px !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  /* 2. The List Button (Hamburger Box) Color Fix */
+  .mobile-menu-btn {
+    display: flex !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    /* Changed from brown to the grey/taupe border */
+    border: 1px solid rgba(166, 150, 142, 0.4) !important; 
+    border-radius: 4px;
+    width: 42px;
+    height: 36px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* 3. The Hamburger Lines (List Color) */
+  .line {
+    width: 20px;
+    height: 1px;
+    /* Ensuring lines stay the premium grey/taupe, not brown */
+    background-color: #a6968e !important; 
+    display: block;
+    margin: 3px 0;
+  }
+
+  /* 4. Dropdown Menu (The List Options) */
+  .navbar-links {
+    display: none !important;
+    position: absolute;
+    top: 70px;
+    right: 5%;
+    width: 200px;
+    /* Matching the grey theme */
+    background: rgba(29, 29, 31, 0.98) !important; 
+    flex-direction: column !important;
+    border-radius: 8px;
+    padding: 10px 0 !important;
+    z-index: 2001;
+  }
+
+  .navbar-links.active {
+    display: flex !important;
+  }
+
+  .navbar-links li {
+    color: #ffffff !important;
+    padding: 15px 20px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.9rem !important;
+  }
+}
+@media (max-width: 768px) {
+  /* Targeted height increase for the footer submit button on mobile */
+  .footer-submit-btn {
+    height: 60px !important; /* Increased height for a better touch target */
+    width: 100% !important;   /* Forces full width for a premium mobile feel */
+    margin-top: 10px !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    border-radius: 4px !important;
+  }
+
+  /* Ensures the input field below it also looks consistent if they are stacked */
+  .footer-input {
+    height: 55px !important;
+    font-size: 1rem !important;
+  }
+}
